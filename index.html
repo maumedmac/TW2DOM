@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades DOM y Eventos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s, color 0.5s;
+            margin: 20px;
+        }
+        .dark-mode {
+            background-color: black;
+            color: white;
+        }
+        .dark-mode button {
+            background-color: #333;
+            color: white;
+            border: 1px solid white;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Actividades DOM y Eventos</h1>
+
+    <h2>Actividad en clase: Cambio de tema</h2>
+    <button id="btn-tema">Modo oscuro</button>
+
+    <h2>Práctica para la casa #1: Saludo dinámico</h2>
+    <h1 id="saludo"></h1>
+
+    <h2>Práctica para la casa #2: Botón de ocultar/mostrar</h2>
+    <button id="toggle-btn">Ocultar/Mostrar Párrafo</button>
+    <p id="toggle-paragraph">Este es un párrafo que se puede ocultar y mostrar.</p>
+
+    <h2>Práctica para la casa #3: Cambio de imagen</h2>
+    <div>
+        <button id="prev-img">Anterior</button>
+        <img id="image-changer" src="" alt="Cambiador de Imagen" width="482" height="708">
+        <button id="next-img">Siguiente</button>
+    </div>
+
+    <h2>Práctica para la casa #4: Lista de tareas (To-do)</h2>
+    <input type="text" id="task-input" placeholder="Nueva tarea">
+    <button id="add-task-btn">Agregar Tarea</button>
+    <ul id="task-list"></ul>
+
+    <h2>Práctica para la casa #5: Validación de edad</h2>
+    <form id="age-form">
+        <label for="age-input">Edad:</label>
+        <input type="number" id="age-input" min="0">
+        <button type="submit">Validar</button>
+    </form>
+    <p id="age-message"></p>
+
+    <h2>Práctica para la casa #6: Efecto al pasar el mouse</h2>
+    <img id="hover-image" src="https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/LOGO-512-500x500.jpg" alt="Imagen con efecto hover" width="500" height="500">
+
+    <script>
+        // Actividad en clase: Cambio de tema
+        const btnTema = document.getElementById('btn-tema');
+        let isDarkMode = false;
+
+        btnTema.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            isDarkMode = document.body.classList.contains('dark-mode');
+            btnTema.textContent = isDarkMode ? 'Modo claro' : 'Modo oscuro';
+        });
+
+        // Práctica para la casa #1: Saludo dinámico
+        const nombre = prompt('Por favor, ingresa tu nombre:');
+        const saludoElement = document.getElementById('saludo');
+        if (nombre) {
+            saludoElement.textContent = `¡Hola, ${nombre}! Bienvenido.`;
+        } else {
+            saludoElement.textContent = `¡Hola! Bienvenido.`;
+        }
+
+        // Práctica para la casa #2: Botón de ocultar/mostrar
+        const toggleBtn = document.getElementById('toggle-btn');
+        const paragraphToToggle = document.getElementById('toggle-paragraph');
+
+        toggleBtn.addEventListener('click', () => {
+            if (paragraphToToggle.style.display === 'none') {
+                paragraphToToggle.style.display = 'block';
+            } else {
+                paragraphToToggle.style.display = 'none';
+            }
+        });
+
+        // Práctica para la casa #3: Cambio de imagen
+        const prevBtn = document.getElementById('prev-img');
+        const nextBtn = document.getElementById('next-img');
+        const imgElement = document.getElementById('image-changer');
+
+        const images = [
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-ADMINISTRACION-DE-EMPRESAS.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-AUDITORIA.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-DERECHO.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-INGENIERIA-DE-SISTEMAS.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-PSICOLOGIA.png'
+
+        ];
+        let currentImageIndex = 0;
+
+        imgElement.src = images[currentImageIndex];
+
+        prevBtn.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            imgElement.src = images[currentImageIndex];
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            imgElement.src = images[currentImageIndex];
+        });
+
+        // Práctica para la casa #4: Lista de tareas (To-do)
+        const taskInput = document.getElementById('task-input');
+        const addTaskBtn = document.getElementById('add-task-btn');
+        const taskList = document.getElementById('task-list');
+
+        addTaskBtn.addEventListener('click', () => {
+            const taskText = taskInput.value.trim();
+            if (taskText !== '') {
+                const listItem = document.createElement('li');
+                listItem.textContent = taskText;
+                taskList.appendChild(listItem);
+                taskInput.value = '';
+            }
+        });
+
+        // Práctica para la casa #5: Validación de edad
+        const ageForm = document.getElementById('age-form');
+        const ageInput = document.getElementById('age-input');
+        const ageMessage = document.getElementById('age-message');
+
+        ageForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const age = parseInt(ageInput.value, 10);
+            if (isNaN(age) || age <= 0) {
+                ageMessage.textContent = 'Por favor, ingresa una edad válida.';
+                ageMessage.style.color = 'red';
+            } else if (age >= 18) {
+                ageMessage.textContent = 'Eres mayor de edad. Acceso concedido.';
+                ageMessage.style.color = 'green';
+            } else {
+                ageMessage.textContent = 'Eres menor de edad. Acceso denegado.';
+                ageMessage.style.color = 'red';
+            }
+        });
+
+        // Práctica para la casa #6: Efecto al pasar el mouse
+        const hoverImage = document.getElementById('hover-image');
+
+        hoverImage.addEventListener('mouseover', () => {
+            hoverImage.style.transform = 'scale(1.2)';
+            hoverImage.style.transition = 'transform 0.3s ease';
+        });
+
+        hoverImage.addEventListener('mouseout', () => {
+            hoverImage.style.transform = 'scale(1)';
+        });
+        hoverImage.addEventListener('click', () => {
+           
+            hoverImage.style.opacity = '0.5';
+           
+        });
+
+    </script>
+</body>
+</html>
