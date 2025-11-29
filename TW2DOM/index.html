@@ -42,7 +42,7 @@
     <h2>Práctica para la casa #3: Cambio de imagen</h2>
     <div>
         <button id="prev-img">Anterior</button>
-        <img id="image-changer" src="" alt="Cambiador de Imagen" width="150" height="150">
+        <img id="image-changer" src="" alt="Cambiador de Imagen" width="482" height="708">
         <button id="next-img">Siguiente</button>
     </div>
 
@@ -60,7 +60,7 @@
     <p id="age-message"></p>
 
     <h2>Práctica para la casa #6: Efecto al pasar el mouse</h2>
-    <img id="hover-image" src="https://via.placeholder.com/150/FFFF00/000000?text=Hover+Me" alt="Imagen con efecto hover" width="150" height="150">
+    <img id="hover-image" src="https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/LOGO-512-500x500.jpg" alt="Imagen con efecto hover" width="500" height="500">
 
     <script>
         // Actividad en clase: Cambio de tema
@@ -100,9 +100,12 @@
         const imgElement = document.getElementById('image-changer');
 
         const images = [
-            'https://via.placeholder.com/150/FF0000/FFFFFF?text=Image+1',
-            'https://via.placeholder.com/150/00FF00/FFFFFF?text=Image+2',
-            'https://via.placeholder.com/150/0000FF/FFFFFF?text=Image+3'
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-ADMINISTRACION-DE-EMPRESAS.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-AUDITORIA.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-DERECHO.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-INGENIERIA-DE-SISTEMAS.png',
+            'https://www.ubilapaz.edu.bo/wp-content/uploads/2023/12/PAGINA-PRINCIPAL-PSICOLOGIA.png'
+
         ];
         let currentImageIndex = 0;
 
@@ -163,6 +166,11 @@
 
         hoverImage.addEventListener('mouseout', () => {
             hoverImage.style.transform = 'scale(1)';
+        });
+        hoverImage.addEventListener('click', () => {
+           
+            hoverImage.style.opacity = '0.5';
+           
         });
 
     </script>
